@@ -2,7 +2,9 @@
 监控Android手机短信并根据指定规则转发到其他手机：钉钉机器人、企业微信群机器人、飞书机器人、企业微信应用消息、邮箱、bark、webhook、Telegram机器人、Server酱、手机短信等。
 
 > ⚠ 首发地址：https://github.com/pppscn/SmsForwarder
+
 > ⚠ 同步镜像：https://gitee.com/pp/SmsForwarder
+
 > ⚠ 网盘下载：https://wws.lanzoui.com/b025yl86h 访问密码：`pppscn`
 
 --------
@@ -34,7 +36,8 @@
 
 ### 工作流程：
 
-![工作流程](pic/working_principle.png "工作流程")
+![工作流程](pic/working_principle.png)
+![](https://github.com/pppscn/SmsForwarder/blob/main/pic/working_principle.png)
 
 ### 功能列表：
 
