@@ -36,7 +36,7 @@
 
 ### 工作流程：
 
-![工作流程](https://github.com/pppscn/SmsForwarder/blob/main/pic/working_principle.png)
+![工作流程](https://gitee.com/pp/SmsForwarder/raw/main/pic/working_principle.png)
 
 ### 功能列表：
 
