@@ -12,6 +12,8 @@
 
 > ⚠ 网盘下载：https://wws.lanzoui.com/b025yl86h 访问密码：`pppscn`
 
+> ⚠ 酷安应用市场：https://www.coolapk.com/apk/com.idormy.sms.forwarder
+
 ### 使用文档
 
 > ⚠ 首发地址：https://github.com/pppscn/SmsForwarder/wiki
