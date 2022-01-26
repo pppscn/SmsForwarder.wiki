@@ -1,8 +1,9 @@
-![SmsForwarder](images/SmsForwarder.png)
+![LOGO](https://images.gitee.com/uploads/images/2022/0126/133741_9ac24f20_16273.png "SmsForwarder.png")
 
-# SmsForwarder (短信转发器)
+# SmsForwarder-短信转发器
+[English Version](https://gitee.com/pp/SmsForwarder/blob/main/README_en.md)
 
-[![GitHub release](https://img.shields.io/github/release/pppscn/SmsForwarder.svg)](https://github.com/pppscn/SmsForwarder/releases) [![GitHub stars](https://img.shields.io/github/stars/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/stargazers) [![GitHub forks](https://img.shields.io/github/forks/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/network/members) [![GitHub issues](https://img.shields.io/github/issues/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/issues) [![GitHub license](https://img.shields.io/github/license/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/blob/main/LICENSE) 
+[![GitHub release](https://img.shields.io/github/release/pppscn/SmsForwarder.svg)](https://github.com/pppscn/SmsForwarder/releases) [![GitHub stars](https://img.shields.io/github/stars/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/stargazers) [![GitHub forks](https://img.shields.io/github/forks/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/network/members) [![GitHub issues](https://img.shields.io/github/issues/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/issues) [![GitHub license](https://img.shields.io/github/license/pppscn/SmsForwarder)](https://github.com/pppscn/SmsForwarder/blob/main/LICENSE)
 
 短信转发器——监控Android手机短信、来电、APP通知，并根据指定规则转发到其他手机：钉钉机器人、企业微信群机器人、飞书机器人、企业微信应用消息、邮箱、bark、webhook、Telegram机器人、Server酱、PushPlus、手机短信等。
 
@@ -28,7 +29,7 @@
 
 * 本仓库发布的`SmsForwarder`项目中涉及的任何代码/APK，仅用于测试和学习研究，禁止用于商业用途，不能保证其合法性，准确性，完整性和有效性，请根据情况自行判断。
 
-* 间接使用代码/APK的任何用户，包括但不限于在某些行为违反国家/地区法律或相关法规的情况下进行传播, `pppscn` 对于由此引起的任何隐私泄漏或其他后果概不负责。
+* 任何用户直接或间接使用或传播`SmsForwarder`的任何代码或APK，无论该等使用是否符合其所在国家或地区，或该等使用或传播发生的国家或地区的法律，`pppscn`和/或代码仓库的任何其他贡献者均不对该等行为产生的任何后果（包括但不限于隐私泄露）负责。
 
 * 如果任何单位或个人认为该项目的代码/APK可能涉嫌侵犯其权利，则应及时通知并提供身份证明，所有权证明，我们将在收到认证文件后删除相关代码/APK。
 
@@ -38,11 +39,11 @@
 
 ## 特点和准则：
 
-* **简单** 只做两件事：监听短信 --> 根据指定规则转发
+**简单** 只做两件事：监听手机短信/来电/APP通知 --> 根据指定规则转发
 
 由此带来的好处：
 
-* 简洁:（当时用Pad的时候，看手机验证码各种不方便，网上搜了好久也有解决方案）
+* 简洁:（当时用Pad的时候，看手机验证码各种不方便，网上搜了好久也没有理想的解决方案）
   > + AirDroid:手机管理工具功能太多，看着都耗电，权限太多，数据经过三方，账号分级
   > + IFTTT:功能太多，看着耗电，权限太多，数据经过三方，收费
   > + 还有一些其他的APP(例如：Tasker)也是这些毛病
@@ -51,7 +52,7 @@
 
 ### 工作流程：
 
-![工作流程](https://gitee.com/pp/SmsForwarder/raw/main/pic/working_principle.png)
+![工作流程](pic/working_principle.png "工作流程")
 
 ### 功能列表：
 
@@ -59,15 +60,16 @@
 - [x] 转发到钉钉机器人（支持：单个钉钉群，@某人）
 - [x] 转发到邮箱（支持：SMTP）
 - [x] 转发到Bark（支持：验证码/动态密码自动复制）
-- [x] 转发到webhook（支持：单个web页面（[向设置的url发送POST/GET请求](https://gitee.com/pp/SmsForwarder/blob/main/doc/POST_WEB.md)））
+- [x] 转发到webhook（支持：单个web页面（[向设置的url发送POST/GET请求](doc/POST_WEB.md)））
 - [x] 转发到企业微信群机器人
 - [x] 转发到企业微信应用消息
 - [x] 转发到ServerChan(Server酱·Turbo版)
-- [x] 转发到Telegram机器人
+  - [x] 转发到Telegram机器人（支持设置Socks5/Http代理、POST/GET）
+
 - [x] 转发到其他手机短信【注意：非免费的，转发短信运营商有收费的，建议没有网络时启用，并设置好内容过滤规则】
 - [x] 在线检测新版本、升级
 - [x] 清理缓存
-- [x] 兼容 Android 5.xx、6.xx、7.xx、8.xx、9.xx、10.xx、11.xx
+- [x] 兼容 Android 5.xx、6.xx、7.xx、8.xx、9.xx、10.xx、11.xx、12.xx
 - [x] 支持双卡手机，增加卡槽标识/运营商/手机号(如果能获取的话)
 - [x] 支持多重匹配规则
 - [x] 支持标注卡槽号码(优先使用)、设备信息；自定义转发信息模版
@@ -77,10 +79,13 @@
 - [x] 接口请求失败后延时重试5次（可配置间隔时间，成功一次则终止重试）
 - [x] 转发到飞书机器人
 - [x] 自定义 Scheme（forwarder://main）用于唤起App
-- [x] 低电量预警（设置30%，则30、29时都通知一下，避免错过！按需设置一下转发规则（不再遍历所有发送通道）【号码：88888888、内容：当前剩余电量：xx%，已经到达低电量预警阈值，请及时充电！、卡槽：sim1】）
+- [x] 电池电量、状态变化预警
 - [x] 多语言支持（目前：中文、英文）
 - [x] 增加配置导出导入功能（一键克隆）
-- [x] 监听其他APP通知信息并转发
+- [x] 监听其他APP通知信息并转发（可自动消除）
 - [x] 转发到PushPlus
 - [x] 转发规则上允许自定义模板（留空则取全局设置）
 - [x] 转发规则上支持配置正则替换内容
+- [x] 转发到 Gotify发送通道（自主推送通知服务）
+- [x] 被动接收本地 HttpServer
+- [x] 主动轮询远程 SmsHub Api
