@@ -52,7 +52,7 @@
 
 ### 工作流程：
 
-![工作流程](pic/working_principle.png "工作流程")
+![工作流程](https://images.gitee.com/uploads/images/2022/0126/133916_ca965452_16273.png "working_principle.png")
 
 ### 功能列表：
 
