@@ -19,9 +19,9 @@
 
 ### 使用文档
 
-> ⚠ 首发地址：https://github.com/pppscn/SmsForwarder/wiki
+> ⚠ GitHub Wiki：https://github.com/pppscn/SmsForwarder/wiki
 
-> ⚠ 国内镜像：https://gitee.com/pp/SmsForwarder/wikis/pages
+> ⚠ Gitee Wiki：https://gitee.com/pp/SmsForwarder/wikis/pages
 
 --------
 
