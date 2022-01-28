@@ -60,7 +60,7 @@
 - [x] 转发到钉钉机器人（支持：单个钉钉群，@某人）
 - [x] 转发到邮箱（支持：SMTP）
 - [x] 转发到Bark（支持：验证码/动态密码自动复制）
-- [x] 转发到webhook（支持：单个web页面（[向设置的url发送POST/GET请求](doc/POST_WEB.md)））
+- [x] 转发到webhook（支持：单个web页面（[向设置的url发送POST/GET请求](https://gitee.com/pp/SmsForwarder/wikis/%E9%99%84%E5%BD%951%EF%BC%9A%E5%90%91webhook%E5%8F%91%E9%80%81post+get%E8%AF%B7%E6%B1%82)））
 - [x] 转发到企业微信群机器人
 - [x] 转发到企业微信应用消息
 - [x] 转发到ServerChan(Server酱·Turbo版)
