@@ -49,7 +49,7 @@
 |  key   | 类型  |  说明  |
 |  ----  | ----  | ----  |
 | from  | string  | 来源手机号 / App包名 |
-| content  | string  | 短信内容 / 通知内容 |
+| content  | string  | 短信内容 / 通知内容（经过自定义模板加工） |
 | timestamp  | string |  当前时间戳，单位是毫秒，（建议验证与请求调用时间误差不能超过1小时，防止重放欺骗） |
 | sign  | string  | 当设置`secret`时，生成的`sign`签名，用于发送端校验，规则见下方`sign`校验规则 |
 
@@ -63,6 +63,22 @@
 | ---- | ---- |
 | timestamp | 当前时间戳，单位是毫秒，（建议验证与请求调用时间误差不能超过1小时，防止重放欺骗） |
 | secret | 密钥，web通知设置页面，secret |
+
+***
+
+# 4、webParams 可用标签列表（【注意】v2.4.3+ 适用）
+
+|  key   | 类型  |  说明  |
+|  ----  | ----  | ----  |
+| [from]  | string  | 来源手机号 / App包名 |
+| [content]、[msg]  | string  | 短信内容 / 通知内容（经过自定义模板加工） |
+| [org_content] | string  | 短信 / 通知 原始内容 |
+| [timestamp]  | string |  当前时间戳，单位是毫秒，（建议验证与请求调用时间误差不能超过1小时，防止重放欺骗） |
+| [sign]  | string  | 当设置`secret`时，生成的`sign`签名，用于发送端校验，规则见下方`sign`校验规则 |
+| [device_mark]  | string  | 通用设置中自定义的设备名称 |
+| [app_version]  | string  | 当前APK的固有属性 |
+| [card_slot]、[title]  | string  | 短信/来电的卡槽信息 或 APP通知的标题 |
+| [receive_time]  | string  | 短信/来电的卡槽信息 或 APP通知的标题 |
 
 ***
 
