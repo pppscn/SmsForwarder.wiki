@@ -78,7 +78,7 @@
 | [device_mark]  | string  | 通用设置中自定义的设备名称 |
 | [app_version]  | string  | 当前APK的固有属性 |
 | [card_slot]、[title]  | string  | 短信/来电的卡槽信息 或 APP通知的标题 |
-| [receive_time]  | string  | 短信/来电的卡槽信息 或 APP通知的标题 |
+| [receive_time]  | string  | 短信/来电/APP通知的接收时间 |
 
 ***
 
