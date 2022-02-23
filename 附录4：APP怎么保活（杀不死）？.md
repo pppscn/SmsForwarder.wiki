@@ -26,15 +26,15 @@ via：https://github.com/sinyu1012/AndroidKeepAlive/blob/main/README.md
   - [x] 进阶点：开启前台Service
 - [x] 多任务列表窗口加锁【用户自行设置】
 - [x] 多任务列表窗口隐藏App【APP的 `通用设置`→`不在最近任务列表中显示`】
-- [] 多个app关联唤醒【目前不支持，用户自行通过其他方式定时启动APP】
+- [ ] 多个app关联唤醒【目前不支持，用户自行通过其他方式定时启动APP】
 - [x] 忽略电池优化开关【APP的 `通用设置`→`忽略电池优化设置`，适用于 `Android 6.0+`】
-- [] 无障碍服务，https://developer.android.com/guide/topics/ui/accessibility/service?hl=zh-cn
+- [ ] 无障碍服务，https://developer.android.com/guide/topics/ui/accessibility/service?hl=zh-cn
 - [x] 应用自启动权限(各个系统不一样)【APP的 `通用设置`→`开机启动`】
-- [] QQ 的 1 像素（**可以使进程的优先级在屏幕锁屏时间由4提升为最高优先级1**
-- [] 后台无声音乐
-- [] [双进程保活](https://github.com/Marswin/MarsDaemon)，6.0之前
-- [] [Tim 流氓保活方案](https://segmentfault.com/a/1190000021579231)，开源库：https://github.com/tiann/Leoric
-- [] 终极方案：跟各大系统厂商建立合作关系，OOM_ADJ https://www.jianshu.com/p/8897b7e47466 【此路不通，没有门路搞这个！】
+- [ ] QQ 的 1 像素（**可以使进程的优先级在屏幕锁屏时间由4提升为最高优先级1**
+- [ ] 后台无声音乐
+- [ ] [双进程保活](https://github.com/Marswin/MarsDaemon)，6.0之前
+- [ ] [Tim 流氓保活方案](https://segmentfault.com/a/1190000021579231)，开源库：https://github.com/tiann/Leoric
+- [ ] 终极方案：跟各大系统厂商建立合作关系，OOM_ADJ https://www.jianshu.com/p/8897b7e47466 【此路不通，没有门路搞这个！】
 - [x] [配置定时执行adb命令](https://github.com/pppscn/SmsForwarder/wiki/%E3%80%90%E5%BF%85%E8%AF%BB%E3%80%91%E4%BD%BF%E7%94%A8%E6%B5%81%E7%A8%8B)
 
 PS.打勾【✔】表示目前已经支持
