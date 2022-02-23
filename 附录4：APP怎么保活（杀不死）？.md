@@ -31,7 +31,7 @@ via：[sinyu1012/AndroidKeepAlive](https://github.com/sinyu1012/AndroidKeepAlive
 - [ ] [无障碍服务](https://developer.android.com/guide/topics/ui/accessibility/service?hl=zh-cn)【PS.此方案暂时不打算搞】
 - [x] 应用自启动权限(各个系统不一样)【设置路径： `通用设置`→`开机启动`】
 - [ ] QQ 的 1 像素（**可以使进程的优先级在屏幕锁屏时间由4提升为最高优先级1**
-- [ ] 后台无声音乐
+- [x] 后台播放无声音乐【设置路径： `通用设置`→`后台播放无声音乐`，适用于 `SmsForwarder v2.4.3+`】
 - [ ] [双进程保活](https://github.com/Marswin/MarsDaemon)，适用于 `Android 6.0` 之前【PS.此方案不打算搞】
 - [ ] [Tim 流氓保活方案](https://segmentfault.com/a/1190000021579231)，[开源库](https://github.com/tiann/Leoric)【PS.此方案不打算搞，太流氓了】
 - [ ] [终极方案：跟各大系统厂商建立合作关系，OOM_ADJ](https://www.jianshu.com/p/8897b7e47466) 【PS.此路不通，没有门路搞这个！】
