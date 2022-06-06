@@ -1,6 +1,4 @@
-### Cloudflare Work 反向代理 **TG_BOT_API**
-
-​ 准备：cloudflare账号
+准备：cloudflare账号
 
 ## 1.建立一个cf work 复制粘贴以下代码
 
