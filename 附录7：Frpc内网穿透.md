@@ -1,10 +1,8 @@
-## Frpc内网穿透
-
-### 1、准备工作
+## 1、准备工作
 
 阅读一遍`frp`的官方文档： https://gofrp.org/docs/
 
-### 2、frps 服务端部署
+## 2、frps 服务端部署
 
 PS.本文以 `Centos 8` + `systemd` + `nginx` + `frps` 二进制程序为例
 
@@ -40,7 +38,7 @@ systemctl start frps.service
 systemctl status frps.service
 ```
 
-### 3、nginx 虚拟机配置（绑定域名）
+## 3、nginx 虚拟机配置（绑定域名）
 
 PS.这里强制启用https了
 
@@ -90,11 +88,11 @@ server
     }
 ```
 
-### 4、frpc 客户端配置
+## 4、frpc 客户端配置
 
-#### 首次进入`内网穿透·Frpc`页面，会自动下载 `FrpcLib` 动态库（PS. 为了Apk包的大小，采用动态加载so形式）
+### 首次进入`内网穿透·Frpc`页面，会自动下载 `FrpcLib` 动态库（PS. 为了Apk包的大小，采用动态加载so形式）
 
-#### 编辑默认一条配置 `远程控制 SmsForwarder`
+### 编辑默认一条配置 `远程控制 SmsForwarder`
 
 ```ini
 [common]
