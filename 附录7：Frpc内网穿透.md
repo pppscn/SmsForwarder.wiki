@@ -137,6 +137,6 @@ PS. [SmsForwarder-TCP] 与 [SmsForwarder-HTTP] 二选一即可
 
 ![成功连上Frps](https://images.gitee.com/uploads/images/2022/0607/071923_6592ada8_16273.jpeg "IMG_20220607_064510.jpg")
 
-之后在`主动控制·客户端`的`服务地址`填写上面`smsf.demo.com`就可以实现远程控制了
+然后在`主动控制·客户端`的`服务地址`填写上面`https://smsf.demo.com`就可以实现远程控制了
 
 ![测试接口](https://images.gitee.com/uploads/images/2022/0607/072209_80979cda_16273.jpeg "IMG_20220607_064652.jpg")
