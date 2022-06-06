@@ -1,4 +1,4 @@
-### Cloudflare Work 反向代理代理 **TG_BOT_API**
+### Cloudflare Work 反向代理 **TG_BOT_API**
 
 ​ 准备：cloudflare账号
 
