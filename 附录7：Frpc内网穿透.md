@@ -1,8 +1,10 @@
-## 1、准备工作
+## Frpc内网穿透
+
+### 1、准备工作
 
 阅读一遍`frp`的官方文档： https://gofrp.org/docs/
 
-## 2、frps 服务端部署
+### 2、frps 服务端部署
 
 PS.本文以 `Centos 8` + `systemd` + `nginx` + `frps` 二进制程序为例
 
@@ -38,7 +40,7 @@ systemctl start frps.service
 systemctl status frps.service
 ```
 
-## 3、nginx 虚拟机配置（绑定域名）
+### 3、nginx 虚拟机配置（绑定域名）
 
 PS.这里强制启用https了
 
@@ -88,11 +90,11 @@ server
     }
 ```
 
-## 4、frpc 客户端配置
+### 4、frpc 客户端配置
 
-### 首次进入`内网穿透·Frpc`页面，会自动下载 `FrpcLib` 动态库（PS. 为了Apk包的大小，采用动态加载so形式）
+#### 首次进入`内网穿透·Frpc`页面，会自动下载 `FrpcLib` 动态库（PS. 为了Apk包的大小，采用动态加载so形式）
 
-### 编辑默认一条配置 `远程控制 SmsForwarder`
+#### 编辑默认一条配置 `远程控制 SmsForwarder`
 
 ```ini
 [common]
@@ -124,3 +126,17 @@ PS. [SmsForwarder-TCP] 与 [SmsForwarder-HTTP] 二选一即可
 - 如果选 `[SmsForwarder-TCP]` 则通过 `http://88.88.88.88:5000` 控制 `SmsForwarder`
 
 - 如果选 `[SmsForwarder-HTTP]` 则通过 `http://smsf.demo.com` （或 `https://smsf.demo.com`，取决于 步骤3 是否启用https） 控制 `SmsForwarder`
+
+***
+
+ **例如：我这里采用 [SmsForwarder-HTTP]** 
+
+![Frpc配置](https://images.gitee.com/uploads/images/2022/0607/071753_a2f55847_16273.jpeg "IMG_20220607_064901.jpg")
+
+启动之后，可以查看成功连上Frps的日志
+
+![成功连上Frps](https://images.gitee.com/uploads/images/2022/0607/071923_6592ada8_16273.jpeg "IMG_20220607_064510.jpg")
+
+之后在`主动控制·客户端`的`服务地址`填写上面`smsf.demo.com`就可以实现远程控制了
+
+![测试接口](https://images.gitee.com/uploads/images/2022/0607/072209_80979cda_16273.jpeg "IMG_20220607_064652.jpg")
