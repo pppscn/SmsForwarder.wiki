@@ -7,22 +7,6 @@
 
 短信转发器——监控Android手机短信、来电、APP通知，并根据指定规则转发到其他手机：钉钉机器人、企业微信群机器人、飞书机器人、企业微信应用消息、邮箱、bark、webhook、Telegram机器人、Server酱、PushPlus、手机短信等。
 
-### 下载地址
-
-> ⚠ 首发地址：https://github.com/pppscn/SmsForwarder/releases
-
-> ⚠ 国内镜像：https://gitee.com/pp/SmsForwarder/releases
-
-> ⚠ 网盘下载：https://wws.lanzoui.com/b025yl86h 访问密码：`pppscn`
-
-> ⚠ 酷安应用市场：https://www.coolapk.com/apk/com.idormy.sms.forwarder
-
-### 使用文档
-
-> ⚠ GitHub Wiki：https://github.com/pppscn/SmsForwarder/wiki
-
-> ⚠ Gitee Wiki：https://gitee.com/pp/SmsForwarder/wikis/pages
-
 --------
 
 ## 特别声明:
@@ -37,54 +21,32 @@
 
 --------
 
-## 特点和准则：
-
-**简单** 只做两件事：监听手机短信/来电/APP通知 --> 根据指定规则转发
-
-由此带来的好处：
-
-* 简洁:（当时用Pad的时候，看手机验证码各种不方便，网上搜了好久也没有理想的解决方案）
-  > + AirDroid:手机管理工具功能太多，看着都耗电，权限太多，数据经过三方，账号分级
-  > + IFTTT:功能太多，看着耗电，权限太多，数据经过三方，收费
-  > + 还有一些其他的APP(例如：Tasker)也是这些毛病
-* 省电：运行时只监听广播，有短信才执行转发，并记录最近n条的转发内容和转发状态
-* 健壮：越简单越不会出错（UNIX设计哲学），就越少崩溃，运行越稳定持久
-
 ### 工作流程：
 
 ![工作流程](https://images.gitee.com/uploads/images/2022/0126/133916_ca965452_16273.png "working_principle.png")
 
-### 功能列表：
+--------
 
-- [x] 监听短信，按规则转发（规则：什么短信内容/来源转发到哪里）
-- [x] 转发到钉钉机器人（支持：单个钉钉群，@某人）
-- [x] 转发到邮箱（支持：SMTP）
-- [x] 转发到Bark（支持：验证码/动态密码自动复制）
-- [x] 转发到webhook（支持：单个web页面（[向设置的url发送POST/GET请求](https://gitee.com/pp/SmsForwarder/wikis/%E9%99%84%E5%BD%951%EF%BC%9A%E5%90%91webhook%E5%8F%91%E9%80%81post+get%E8%AF%B7%E6%B1%82)））
-- [x] 转发到企业微信群机器人
-- [x] 转发到企业微信应用消息
-- [x] 转发到ServerChan(Server酱·Turbo版)
-- [x] 转发到Telegram机器人（支持设置Socks5/Http代理、POST/GET）
-- [x] 转发到其他手机短信【注意：非免费的，转发短信运营商有收费的，建议没有网络时启用，并设置好内容过滤规则】
-- [x] 在线检测新版本、升级
-- [x] 清理缓存
-- [x] 兼容 Android 5.xx、6.xx、7.xx、8.xx、9.xx、10.xx、11.xx、12.xx
-- [x] 支持双卡手机，增加卡槽标识/运营商/手机号(如果能获取的话)
-- [x] 支持多重匹配规则
-- [x] 支持标注卡槽号码(优先使用)、设备信息；自定义转发信息模版
-- [x] 支持正则匹配规则
-- [x] 支持卡槽匹配规则
-- [x] 转发未接来电提醒（固定sim1卡发出提醒）
-- [x] 接口请求失败后延时重试5次（可配置间隔时间，成功一次则终止重试）
-- [x] 转发到飞书机器人
-- [x] 自定义 Scheme（forwarder://main）用于唤起App
-- [x] 电池电量、状态变化预警
-- [x] 多语言支持（目前：中文、英文）
-- [x] 增加配置导出导入功能（一键克隆）
-- [x] 监听其他APP通知信息并转发（可自动消除）
-- [x] 转发到PushPlus
-- [x] 转发规则上允许自定义模板（留空则取全局设置）
-- [x] 转发规则上支持配置正则替换内容
-- [x] 转发到 Gotify发送通道（自主推送通知服务）
-- [x] 被动接收本地 HttpServer
-- [x] 主动轮询远程 SmsHub Api
+### 界面预览：
+
+![界面预览](https://images.gitee.com/uploads/images/2022/0606/133422_808b4589_16273.png "界面预览.png")
+
+--------
+
+### 下载地址
+
+> ⚠ 首发地址：https://github.com/pppscn/SmsForwarder/releases
+
+> ⚠ 国内镜像：https://gitee.com/pp/SmsForwarder/releases
+
+> ⚠ 网盘下载：https://wws.lanzoui.com/b025yl86h 访问密码：`pppscn`
+
+> ⚠ 酷安应用市场：https://www.coolapk.com/apk/com.idormy.sms.forwarder
+
+--------
+
+### 使用文档【新用户必看！】
+
+> ⚠ GitHub Wiki：https://github.com/pppscn/SmsForwarder/wiki
+
+> ⚠ Gitee Wiki：https://gitee.com/pp/SmsForwarder/wikis/pages
