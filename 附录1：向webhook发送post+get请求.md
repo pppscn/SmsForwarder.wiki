@@ -30,13 +30,13 @@
 
 ## 2、请求方式： POST
 
-### 2.1 `webParams` 非空，包含 `[msg]` 标签、并且以 `{` 开头的 `json` 报文
+### 2.1 `webParams` 非空，~~包含 `[msg]` 标签、(v3.0.5+删除限制)~~ 并且以 `{` 开头的 `json` 报文
 
-将 `短信内容(content)` 替换报文中的 `[msg]` 标签，然后以 `application/json;charset=utf-8` 形式 `POST` 提交
+将 `短信内容(content)` 替换报文中的 `[msg]` 标签（其他标签见 `4、webParams 可用标签列表`），然后以 `application/json;charset=utf-8` 形式 `POST` 提交
 
-### 2.2 `webParams` 非空，包含 `[msg]` 标签、不以 `{` 开头
+### 2.2 `webParams` 非空，~~包含 `[msg]` 标签、(v3.0.5+删除限制)~~ 不以 `{` 开头
 
-将 `短信内容(content)` 经过 `URLEncoder.encode(content, "UTF-8")` 处理后，替换报文中的 `[msg]` 标签，然后以 `application/x-www-form-urlencoded` 形式 `POST` 提交
+将 `短信内容(content)` 经过 `URLEncoder.encode(content, "UTF-8")` 处理后，替换报文中的 `[msg]` 标签（其他标签见 `4、webParams 可用标签列表`），然后以 `application/x-www-form-urlencoded` 形式 `POST` 提交
 
 ### 2.3 `webParams` 为空
 
