@@ -1,5 +1,7 @@
 ## Frpc内网穿透
 
+![Frpc内网穿透](https://images.gitee.com/uploads/images/2022/0704/175925_de862b16_16273.jpeg "Frpc内网穿透.jpg")
+
 ### 1、准备工作
 
 阅读一遍`frp`的官方文档： https://gofrp.org/docs/
@@ -8,7 +10,9 @@
 
 PS.本文以 `Centos 8` + `systemd` + `nginx` + `frps` 二进制程序为例
 
-服务端公网IP：`88.88.88.88`，公网暴露端口：`8888`(Tcp,Frps)、`5000`(Tcp,Frps<->SmsForwarder)、`80/443`(Tcp,Nginx)
+服务端公网IP：`88.88.88.88`，公网暴露端口：`8888`(Tcp,Frps<->Frpc通信)、`5000`(Tcp,Frps<->Frpc<->SmsForwarder TCP转发)、`80/443`(Tcp,Nginx<->Frps<->Frpc<->SmsForwarder HTTP转发)
+
+> PS. FRPC客户端 与 `主动控制·服务端` 运行在同一台手机
 
 ```bash
 # 下载
