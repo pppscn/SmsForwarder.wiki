@@ -45,12 +45,6 @@
 
 --------
 
-## 使用流程与问题排查流程
-
-![使用流程与问题排查流程](https://images.gitee.com/uploads/images/2022/0730/212652_f2e8e3aa_16273.jpeg "SmsForwarder 使用流程与问题排查流程.jpg")
-
---------
-
 ## 下载地址
 
 > ⚠ 首发地址：https://github.com/pppscn/SmsForwarder/releases
@@ -68,3 +62,5 @@
 > ⚠ GitHub Wiki：https://github.com/pppscn/SmsForwarder/wiki
 
 > ⚠ Gitee Wiki：https://gitee.com/pp/SmsForwarder/wikis/pages
+
+![使用流程与问题排查流程](https://images.gitee.com/uploads/images/2022/0730/212652_f2e8e3aa_16273.jpeg "SmsForwarder 使用流程与问题排查流程.jpg")
