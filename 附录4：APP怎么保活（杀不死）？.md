@@ -1,3 +1,24 @@
+## v3.x 开始内置 Cactus 增强保活措施
+
+Android Keep Alive(安卓保活)，Cactus 集成双进程前台服务，JobScheduler，onePix(一像素)，WorkManager，无声音乐
+
+详见：https://github.com/gyf-dev/Cactus
+
+## 网友提供方案：
+
+### 1、稳定保活发送方案 **使用红米9A手机**：
+（PS.不推荐这么搞，优先采用app内置的增强保活方案）
+    1. 使用usb线接入电脑或者服务器。
+    2. 安装adb组件。
+    3. 打开开发者模式
+    4. adb进行授权 ```adb attach``` 然后允许授权
+    5. 配置定时任务每分钟执行命令
+    适用 v2.x.x ：```adb shell am start -n com.idormy.sms.forwarder/com.idormy.sms.forwarder.MainActivity```
+    适用 v3.x.x ：```adb shell am start -n "com.idormy.sms.forwarder/com.idormy.sms.forwarder.activity.SplashActivity" -a android.intent.action.MAIN -c android.intent.category.LAUNCHER```
+
+
+***
+
 via：[sinyu1012/AndroidKeepAlive](https://github.com/sinyu1012/AndroidKeepAlive/blob/main/README.md)
 
 ## 前言
