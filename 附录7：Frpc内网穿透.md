@@ -1,6 +1,6 @@
 ## Frpc内网穿透
 
-![Frpc内网穿透](https://foruda.gitee.com/images/1660630618416311719/frpc内网穿透.png "Frpc内网穿透.png")
+![Frpc内网穿透](https://foruda.gitee.com/images/1660662269497329766/frpc内网穿透.png "Frpc内网穿透.png")
 
 ### 1、准备工作
 
