@@ -14,18 +14,35 @@ PS.本文以 `Centos 8` + `systemd` + `nginx` + `frps` 二进制程序为例
 
 > PS. FRPC客户端 与 `主动控制·服务端` 运行在同一台手机
 
+**注意：以下 `0.44.0` 建议与 `SmsForwarder` 中的 `FrpcLib` 的版本一致**
+
 ```bash
 # 下载
 cd ~
-wget https://github.com/fatedier/frp/releases/download/v0.43.0/frp_0.43.0_linux_amd64.tar.gz
-tar -xzvf frp_0.43.0_linux_amd64.tar.gz
-cd frp_0.43.0_linux_amd64
+wget https://github.com/fatedier/frp/releases/download/v0.44.0/frp_0.44.0_linux_amd64.tar.gz
+tar -xzvf frp_0.44.0_linux_amd64.tar.gz
+cd frp_0.44.0_linux_amd64
 
 # 服务启动脚本
 \cp ./frps /usr/bin/
 mkdir -p /etc/frp/
 cp ./frps.ini /etc/frp/
-\cp ./systemd/frps.service /usr/lib/systemd/system/
+#\cp ./systemd/frps.service /usr/lib/systemd/system/
+cat > /usr/lib/systemd/system/frps.service <<EOF
+[Unit]
+Description=Frp Server Service
+After=network.target
+
+[Service]
+Type=simple
+User=nobody
+Restart=on-failure
+RestartSec=5s
+ExecStart=/usr/bin/frps -c /etc/frp/frps.ini
+
+[Install]
+WantedBy=multi-user.target
+EOF
 
 # 服务端配置文件
 cat > /etc/frp/frps.ini <<EOF
