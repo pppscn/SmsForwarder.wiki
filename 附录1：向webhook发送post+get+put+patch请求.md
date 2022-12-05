@@ -161,3 +161,29 @@ print(timestamp)
 print(sign)
 
 ```
+
+```php
+<?php
+class Sign
+{
+    private string $secret;
+    public function __construct($secret)
+    {
+        $this->secret = $secret;
+    }
+
+    public function generateSign($timestamp): string
+    {
+        $beforeSign = $timestamp . "\n" . $this->secret;
+        $sign = hash_hmac('sha256', $beforeSign, $this->secret, true);
+        return urlencode(base64_encode($sign));
+    }
+}
+
+
+$secret = 'This is your secret';
+$timestamp = 'This is the timestamp of your request';
+$sign = new Sign($secret);
+echo $sign->generateSign($timestamp);
+```
+by [felixwann](https://github.com/felixwann)
