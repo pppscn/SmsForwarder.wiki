@@ -2,13 +2,15 @@
 
 ![Frpc内网穿透](https://foruda.gitee.com/images/1660662269497329766/frpc内网穿透.png "Frpc内网穿透.png")
 
+PS. 更新于 2024年04月11日，适用于 `v3.3.0+` （之前的默认配置是ini格式）
+
 ### 1、准备工作
 
-阅读一遍`frp`的官方文档： https://gofrp.org/docs/
+阅读一遍`frp`的官方文档： https://gofrp.org/zh-cn/docs/
 
 ### 2、frps 服务端部署
 
-PS.本文以 `Centos 8` + `systemd` + `nginx` + `frps` 二进制程序为例
+PS.本文以 `Ubuntu 22.04` + `systemd` + `nginx` + `frps` 二进制程序为例
 
 服务端公网IP：`88.88.88.88`，公网暴露端口：`8888`(Tcp,Frps<->Frpc通信)、`5000`(Tcp,Frps<->Frpc<->SmsForwarder TCP转发)、`80/443`(Tcp,Nginx<->Frps<->Frpc<->SmsForwarder HTTP转发)
 
@@ -19,40 +21,53 @@ PS.本文以 `Centos 8` + `systemd` + `nginx` + `frps` 二进制程序为例
 ```bash
 # 下载
 cd ~
-wget https://github.com/fatedier/frp/releases/download/v0.44.0/frp_0.44.0_linux_amd64.tar.gz
-tar -xzvf frp_0.44.0_linux_amd64.tar.gz
-cd frp_0.44.0_linux_amd64
+wget https://github.com/fatedier/frp/releases/download/v0.54.0/frp_0.54.0_linux_amd64.tar.gz
+tar -xzvf frp_0.54.0_linux_amd64.tar.gz
+cd frp_0.54.0_linux_amd64
 
-# 服务启动脚本
 \cp ./frps /usr/bin/
 mkdir -p /etc/frp/
-cp ./frps.ini /etc/frp/
-#\cp ./systemd/frps.service /usr/lib/systemd/system/
+
+# 服务启动脚本
 cat > /usr/lib/systemd/system/frps.service <<EOF
 [Unit]
-Description=Frp Server Service
-After=network.target
+Description = Frp Server Service
+After = network.target network-online.target syslog.target
+Wants = network.online.target
 
 [Service]
-Type=simple
-User=nobody
-Restart=on-failure
-RestartSec=5s
-ExecStart=/usr/bin/frps -c /etc/frp/frps.ini
+Type = simple
+User = root
+Restart = on-failure
+RestartSec = 5s
+ExecStart = /usr/bin/frps -c /etc/frp/frps.toml
+ExecReload = /usr/bin/frps reload -c /etc/frp/frps.toml
 
 [Install]
-WantedBy=multi-user.target
+WantedBy = multi-user.target
 EOF
 
 # 服务端配置文件
-cat > /etc/frp/frps.ini <<EOF
-[common]
+cat > /etc/frp/frps.toml <<EOF
+bindAddr = "0.0.0.0"
 # 服务端监听端口
-bind_port = 8888
-# HTTP 类型代理监听的端口（给Nginx反向代理用）
-vhost_http_port = 8080
+bindPort = 8888
+kcpBindPort = 8888
+
 # 鉴权使用的 token 值
-token = 88888888
+auth.method = "token"
+auth.token = "88888888"
+
+# HTTP 类型代理监听的端口（给Nginx反向代理用）
+vhostHTTPPort = 8080
+vhostHTTPSPort = 8443
+vhostHTTPTimeout = 120
+
+# 【可选】FRP管理界面（修改账号密码，Nginx反向代理到7777）
+webServer.addr = "127.0.0.1"
+webServer.port = 7777
+webServer.user = "user"
+webServer.password = "password"
 EOF
 
 # 启动frps服务
@@ -70,7 +85,7 @@ server
     {
         listen 80;
         #listen [::]:80;
-        server_name demo.com *.demo.com;
+        server_name *.demo.com;
         index index.html index.htm index.php default.html default.htm default.php;
         root  /www/web/default;
 
@@ -85,10 +100,11 @@ server
     {
         listen 443 ssl http2;
         #listen [::]:443 ssl http2;
-        server_name demo.com *.demo.com;
+        server_name *.demo.com;
         index index.html index.htm index.php default.html default.htm default.php;
         root  /www/web/default;
 
+        # 这里配置你自己的ssl证书
         ssl_certificate /usr/local/nginx/conf/ssl/demo.com/fullchain.cer;
         ssl_certificate_key /usr/local/nginx/conf/ssl/demo.com/demo.com.key;
         ssl_session_timeout 5m;
@@ -117,40 +133,48 @@ server
 
 #### 编辑默认一条配置 `远程控制 SmsForwarder`
 
-```ini
-[common]
+```toml
 #frps服务端公网IP
-server_addr = 88.88.88.88
+serverAddr = "88.88.88.88"
 #frps服务端公网端口
-server_port = 8888
+serverPort = 8888
+#连接服务端的超时时间（增大时间避免frpc在网络未就绪的情况下启动失败）
+transport.dialServerTimeout = 60
+#第一次登陆失败后是否退出
+loginFailExit = false
 #可选，建议启用
-token = 88888888
+auth.method = "token"
+auth.token = "88888888"
 
-[SmsForwarder-TCP]
-type = tcp
-local_ip = 127.0.0.1
-local_port = 5000
-#只要修改下面这一行（frps所在服务器必须暴露的公网端口）
-remote_port = 5000
+#[二选一即可]每台机器的 name 和 remotePort 不可重复，通过 http://88.88.88.88:5000 访问
+[[proxies]]
+#同一个frps下，多台设备的 name 不可重复
+name = "SmsForwarder-TCP-001"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 5000
+#只要修改下面这一行（frps所在服务器必须暴露且防火墙放行的公网端口，同一个frps下不可重复）
+remotePort = 5000
 
-[SmsForwarder-HTTP]
-type = http
-local_ip = 127.0.0.1
-local_port = 5000
+#[二选一即可]每台机器的 name 和 customDomains 不可重复，通过 http://smsf.demo.com 访问
+[[proxies]]
+#同一个frps下，多台设备的 name 不可重复
+name = "SmsForwarder-HTTP-001"
+type = "http"
+localPort = 5000
 #只要修改下面这一行（在frps端将域名反代到vhost_http_port）
-custom_domains = smsf.demo.com
-
+customDomains = ["smsf.demo.com"]
 ```
 
-PS. [SmsForwarder-TCP] 与 [SmsForwarder-HTTP] 二选一即可
+PS. `type = "tcp"` 与 `type = "http"` 二选一即可
 
-- 如果选 `[SmsForwarder-TCP]` 则通过 `http://88.88.88.88:5000` 控制 `SmsForwarder`
+- 如果选 `type = "tcp"` 则通过 `http://88.88.88.88:5000` 控制 `SmsForwarder`
 
-- 如果选 `[SmsForwarder-HTTP]` 则通过 `http://smsf.demo.com` （或 `https://smsf.demo.com`，取决于 步骤3 是否启用https） 控制 `SmsForwarder`
+- 如果选 `type = "http"` 则通过 `http://smsf.demo.com` （或 `https://smsf.demo.com`，取决于 步骤3 是否启用https） 控制 `SmsForwarder`
 
 ***
 
- **例如：我这里采用 [SmsForwarder-HTTP]** 
+ **例如：我这里采用 `type = "http"`** 
 
 ![Frpc配置](https://images.gitee.com/uploads/images/2022/0607/071753_a2f55847_16273.jpeg "IMG_20220607_064901.jpg")
 
