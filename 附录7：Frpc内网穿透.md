@@ -176,12 +176,14 @@ PS. `type = "tcp"` 与 `type = "http"` 二选一即可
 
  **例如：我这里采用 `type = "http"`** 
 
-![Frpc配置](https://images.gitee.com/uploads/images/2022/0607/071753_a2f55847_16273.jpeg "IMG_20220607_064901.jpg")
-
 启动之后，可以查看成功连上Frps的日志
 
-![成功连上Frps](https://images.gitee.com/uploads/images/2022/0607/071923_6592ada8_16273.jpeg "IMG_20220607_064510.jpg")
+| Frpc配置 | 成功连上Frps |
+|--------|----------|
+| ![Frpc配置](https://foruda.gitee.com/images/1712803248490161578/5367caf2_16273.jpeg "Frpc配置.jpg") | ![成功连上Frps](https://foruda.gitee.com/images/1712803281268858589/26d79ecf_16273.jpeg "成功连上Frps.jpg") |
 
-然后在`主动控制·客户端`的`服务地址`填写上面`https://smsf.demo.com`就可以实现远程控制了
+启动`主动控制·服务端`，然后在`主动控制·客户端`的`服务地址`填写上面`https://smsf.demo.com`就可以实现远程控制了
 
-![测试接口](https://images.gitee.com/uploads/images/2022/0607/072209_80979cda_16273.jpeg "IMG_20220607_064652.jpg")
+| 主动控制·服务端 | 主动控制·客户端 |
+|-----------|-----------|
+| ![HttpServer](https://foruda.gitee.com/images/1712803414181340970/fea026d8_16273.jpeg "HttpServer.jpg") | ![测试接口](https://foruda.gitee.com/images/1712803440212355596/9d4ec7fa_16273.jpeg "测试接口.jpg") |
