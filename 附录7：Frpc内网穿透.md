@@ -16,14 +16,14 @@ PS.本文以 `Ubuntu 22.04` + `systemd` + `nginx` + `frps` 二进制程序为例
 
 > PS. FRPC客户端 与 `主动控制·服务端` 运行在同一台手机
 
-**注意：以下 `0.56.0` 建议与 `SmsForwarder` 中的 `FrpcLib` 的版本一致**
+**注意：以下 `0.57.0` 建议与 `SmsForwarder` 中的 `FrpcLib` 的版本一致**
 
 ```bash
 # 下载
 cd ~
-wget https://github.com/fatedier/frp/releases/download/v0.56.0/frp_0.56.0_linux_amd64.tar.gz
-tar -xzvf frp_0.56.0_linux_amd64.tar.gz
-cd frp_0.56.0_linux_amd64
+wget https://github.com/fatedier/frp/releases/download/v0.57.0/frp_0.57.0_linux_amd64.tar.gz
+tar -xzvf frp_0.57.0_linux_amd64.tar.gz
+cd frp_0.57.0_linux_amd64
 
 \cp ./frps /usr/bin/
 mkdir -p /etc/frp/
