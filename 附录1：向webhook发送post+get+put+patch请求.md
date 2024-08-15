@@ -1,3 +1,6 @@
+
+> **特别提醒：** `v3.3.2+` 开始，允许在 `消息模板` 中直接使用 《[附录3：自定义模板可用变量](https://github.com/pppscn/SmsForwarder/wiki/%E9%99%84%E5%BD%953%EF%BC%9A%E8%87%AA%E5%AE%9A%E4%B9%89%E6%A8%A1%E6%9D%BF%E5%8F%AF%E7%94%A8%E5%8F%98%E9%87%8F)》，**但是**，请务必注意 `适用场景` 和 `标签说明`
+
 ## 1、请求方式： GET
 
 ### 1.1 `webParams` 为空
@@ -68,6 +71,8 @@
 
 ## 4、webParams 可用标签列表（【注意】v2.4.3+ 适用）
 
+> **特别提醒：** `v3.3.2+` 开始，允许在 `消息模板` 中直接使用 《[附录3：自定义模板可用变量](https://github.com/pppscn/SmsForwarder/wiki/%E9%99%84%E5%BD%953%EF%BC%9A%E8%87%AA%E5%AE%9A%E4%B9%89%E6%A8%A1%E6%9D%BF%E5%8F%AF%E7%94%A8%E5%8F%98%E9%87%8F)》，**但是**，请务必注意 `适用场景` 和 `标签说明`
+
 |  key   | 类型  |  说明  |
 |  ----  | ----  | ----  |
 | [from]  | string  | 来源手机号 / App包名 |
@@ -79,6 +84,7 @@
 | [app_version]  | string  | 当前APK的固有属性 |
 | [card_slot]、[title]  | string  | 短信/来电的卡槽信息 或 APP通知的标题 |
 | [receive_time]  | string  | 短信/来电/APP通知的接收时间 |
+
 
 ***
 
