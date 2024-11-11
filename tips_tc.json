@@ -1,0 +1,25 @@
+{
+  "Code": 0,
+  "Data": [
+    {
+      "title": "簡訊轉發器",
+      "content": "本軟體用於監控Android手機的簡訊、來電、APP通知，並根據指定規則轉發到其他裝置！<br />\n請確認您是否清楚該軟體的用途？！<br />\n否則，請立即解除安裝！"
+    },
+    {
+      "title": "防詐提醒",
+      "content": "本軟體不參與任何刷單返利擔保！請您遠離刷單返利陷阱，謹防網路詐騙！<br />\n請再次確認是否出於本人自用需求自願安裝？！<br />\n否則，請立即解除安裝！"
+    },
+    {
+      "title": "新用戶必讀",
+      "content": "開始設定之前，請您認真地看一遍 <a href=\"https://gitee.com/pp/SmsForwarder/wikis/pages\"><font color=\"#800080\">Wiki</font></a>！<br />\n遇到問題，請依照 <a href=\"https://gitee.com/pp/SmsForwarder/wikis/pages?sort_id=4877445&doc_id=1821427\"><font color=\"#0000FF\">常見問題</font></a> 章節進行排查！<br />\n如果沒找到答案，再加入互助交流群發問，請清楚地描述問題，並提供對應的配置截圖與相關日誌，方便大家直觀地判斷問題！"
+    },
+    {
+      "title": "SmsF 互助交流群",
+      "content": "<a href=\"https://t.me/+QBZgnL_fxYM0NjE9\">Telegram 群組</a>"
+    },
+    {
+      "title": "打賞名單",
+      "content": "感謝熱心網友們對開源專案的喜愛和支持！<a href=\"https://gitee.com/pp/SmsForwarder/wikis/pages?sort_id=4912193&doc_id=1821427\"><font color=\"#800080\">查看贊助名單！</font></a>"
+    }
+  ]
+}

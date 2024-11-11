@@ -1,0 +1,25 @@
+{
+  "Code": 0,
+  "Data": [
+    {
+      "title": "SMS Forwarder",
+      "content": "This app is used to monitor SMS, calls, and app notifications on Android phones, and forward them to other devices according to specified rules!<br />\nPlease confirm that you understand the purpose of this app?!<br />\nOtherwise, please uninstall immediately!"
+    },
+    {
+      "title": "Anti-Fraud Reminder",
+      "content": "This app does not participate in any guarantee for cashback or rebate programs! Please stay away from cashback traps and be wary of online fraud!<br />\nPlease confirm again if you are voluntarily installing this app for personal use?!<br />\nOtherwise, please uninstall immediately!"
+    },
+    {
+      "title": "New User Guide",
+      "content": "Before you start setup, please carefully read through the <a href=\"https://gitee.com/pp/SmsForwarder/wikis/pages\"><font color=\"#800080\">Wiki</font></a>!<br />\nIf you encounter issues, refer to the <a href=\"https://gitee.com/pp/SmsForwarder/wikis/pages?sort_id=4877445&doc_id=1821427\"><font color=\"#0000FF\">FAQ</font></a> section for troubleshooting!<br />\nIf you can’t find the answer, join the support group to ask questions. Please clearly describe the issue and provide relevant screenshots and logs to help others understand the problem better!"
+    },
+    {
+      "title": "SmsF Support Group",
+      "content": "<a href=\"https://t.me/+QBZgnL_fxYM0NjE9\">Telegram Group</a>"
+    },
+    {
+      "title": "Donation List",
+      "content": "Thank you to all the enthusiastic users for their love and support of this open-source project! <a href=\"https://gitee.com/pp/SmsForwarder/wikis/pages?sort_id=4912193&doc_id=1821427\"><font color=\"#800080\">View the donation list!</font></a>"
+    }
+  ]
+}
